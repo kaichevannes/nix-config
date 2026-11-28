@@ -6,6 +6,7 @@
 
     extraPackages = with pkgs; [
       ripgrep
+      fd
       nixfmt
     ];
 
@@ -45,6 +46,25 @@
         servers = {
           nixd.enable = true;
         };
+        keymaps = {
+          lspBuf = {
+            "gd" = "definition";
+            "gr" = "references";
+            "K" = "hover";
+            "<leader>ca" = "code_action";
+            "<leader>s" = "rename";
+          };
+          diagnostic = {
+            "[d" = "goto_prev";
+            "]d" = "goto_next";
+            "<leader>d" = "open_float";
+          };
+        };
+      };
+
+      blink-cmp = {
+        enable = true;
+        settings.keymap.preset = "default";
       };
 
       conform-nvim = {
@@ -82,19 +102,55 @@
           "<leader>b" = "buffers";
           "<leader>r" = "oldfiles";
           "<leader>R" = "git_bcommits";
+          "<leader>D" = "diagnostics";
+          "<leader>?" = "keymaps";
         };
       };
 
       gitsigns.enable = true;
       vim-surround.enable = true;
       repeat.enable = true;
+      which-key.enable = true;
     };
 
     keymaps = [
       {
+        mode = [
+          "n"
+          "v"
+        ];
+        key = "<leader>y";
+        action = ''"+y'';
+      }
+      {
+        mode = [
+          "n"
+          "v"
+        ];
+        key = "<leader>Y";
+        action = ''"+Y'';
+      }
+      {
+        mode = [
+          "n"
+          "v"
+        ];
+        key = "<leader>p";
+        action = ''"+p'';
+      }
+      {
+        mode = [
+          "n"
+          "v"
+        ];
+        key = "<leader>P";
+        action = ''"+P'';
+      }
+      {
         mode = "n";
-        key = "<leader>e";
-        action = "<cmd>Yazi<cr>";
+        key = "<Esc>";
+        action = "<cmd>nohlsearch<cr>";
+        options.desc = "Clear search highlights";
       }
     ];
   };
