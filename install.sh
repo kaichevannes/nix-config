@@ -20,3 +20,6 @@ nix --extra-experimental-features 'nix-command flakes' run nixpkgs#gh -- \
   --scopes admin:ssh_signing_key,admin:public_key
 
 sudo nix --extra-experimental-features "nix-command flakes" run nix-darwin -- switch --flake "/etc/nix-darwin#$HOST"
+
+git -C /etc/nix-darwin remote set-url origin \
+  git@github.com:kaichevannes/nix-config.git
