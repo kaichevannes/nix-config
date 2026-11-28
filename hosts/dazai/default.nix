@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }: 
+{ pkgs, inputs, ... }:
 {
   system.primaryUser = "kaichevannes";
 
@@ -6,7 +6,10 @@
     home = "/Users/kaichevannes";
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   networking = {
     computerName = "dazai";
@@ -27,7 +30,7 @@
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
- 
+
   system.stateVersion = 7;
 
   system.defaults.dock = {
