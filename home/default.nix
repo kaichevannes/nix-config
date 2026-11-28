@@ -25,6 +25,8 @@
     initContent = ''
       # Vi Keymap
       export KEYTIMEOUT=1
+      bindkey -M viins '^E' end-of-line
+      bindkey -M viins '^U' backward-kill-line
 
       autoload -Uz add-zsh-hook
 
