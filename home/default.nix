@@ -10,7 +10,71 @@
   home.homeDirectory = "/Users/kaichevannes";
   home.stateVersion = "26.11";
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    initContent = ''
+      eval "$(starship init zsh)"
+
+      FULL_PROMPT="$PROMPT"
+      FULL_RPROMPT="$RPROMPT"
+      TRANSIENT_PROMPT="''${PROMPT// prompt / prompt --profile transient }"
+
+      autoload -Uz add-zle-hook-widget
+
+      function set-transient-prompt() {
+        PROMPT="$TRANSIENT_PROMPT"
+        RPROMPT=""
+        zle .reset-prompt
+      }
+
+      function restore-full-prompt() {
+        PROMPT="$FULL_PROMPT"
+        RPROMPT="$FULL_RPROMPT"
+        zle .reset-prompt
+      }
+
+      add-zle-hook-widget zle-line-finish set-transient-prompt
+      add-zle-hook-widget zle-line-init restore-full-prompt
+
+      TRAPINT() {
+        set-transient-prompt
+        return $(( 128 + $1 ))
+      }
+    '';
+  };
+  programs.starship = {
+    enable = true;
+    settings = {
+      add_newline = false;
+      profiles = {
+        transient = "$character";
+        rtransient = "";
+      };
+      character = {
+        success_symbol = "[>](green)";
+        error_symbol = "[>](red)";
+        vimcmd_symbol = "[<](green)";
+        vimcmd_replace_one_symbol = "[<](purple)";
+        vimcmd_replace_symbol = "[<](purple)";
+        vimcmd_visual_symbol = "[<](yellow)";
+      };
+      directory.style = "blue";
+      git_branch.disabled = true;
+      git_status = {
+        style = "red";
+        ahead = ">";
+        behind = "<";
+        deleted = "x";
+      };
+      status.symbol = "[x](red) ";
+      cmd_duration = {
+        format = "[$duration]($style)";
+        style = "yellow";
+      };
+      fill.symbol = " ";
+      format = "$all$fill$cmd_duration$status$line_break$character";
+    };
+  };
   programs.git = {
     enable = true;
     settings.user = {
