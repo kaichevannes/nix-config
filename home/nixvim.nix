@@ -2,13 +2,11 @@
 {
   programs.nixvim = {
     enable = true;
-
-    nixpkgs = {
-      source = inputs.nixpkgs;
-    };
+    nixpkgs.source = inputs.nixpkgs;
 
     extraPackages = with pkgs; [
       ripgrep
+      nixfmt
     ];
 
     defaultEditor = true;
@@ -45,13 +43,17 @@
       lsp = {
         enable = true;
         servers = {
-          lua_ls.enable = true;
+          nixd.enable = true;
         };
       };
 
-      gitsigns = {
+      conform-nvim = {
         enable = true;
         settings = {
+          format_on_save.lsp_fallback = true;
+          formatters_by_ft = {
+            nix = [ "nixfmt" ];
+          };
         };
       };
 
@@ -83,6 +85,7 @@
         };
       };
 
+      gitsigns.enable = true;
       vim-surround.enable = true;
       repeat.enable = true;
     };
