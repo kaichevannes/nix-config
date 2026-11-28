@@ -10,9 +10,37 @@
   home.homeDirectory = "/Users/kaichevannes";
   home.stateVersion = "26.11";
 
+  programs.eza = {
+    enable = true;
+  };
   programs.zsh = {
     enable = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    defaultKeymap = "viins";
+    shellAliases = {
+      vim = "nvim";
+      ls = "eza";
+    };
     initContent = ''
+      # Vi Keymap
+      export KEYTIMEOUT=1
+
+      autoload -Uz add-zsh-hook
+
+      function set-cursor-shape() {
+        case $KEYMAP in
+          vicmd) print -n '\e[2 q' ;;  # block in normal mode
+          *)     print -n '\e[6 q' ;;  # beam in insert mode
+        esac
+      }
+      function reset-cursor-shape() { print -n '\e[6 q' }
+
+      add-zle-hook-widget zle-keymap-select set-cursor-shape
+      add-zle-hook-widget zle-line-init     set-cursor-shape
+      add-zsh-hook preexec reset-cursor-shape
+
+      # Transient Prompt
       eval "$(starship init zsh)"
 
       FULL_PROMPT="$PROMPT"
@@ -75,6 +103,7 @@
       format = "$all$fill$cmd_duration$status$line_break$character";
     };
   };
+  programs.fzf.enable = true;
   programs.git = {
     enable = true;
     settings.user = {
