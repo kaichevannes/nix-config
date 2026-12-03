@@ -96,15 +96,18 @@
       telescope = {
         enable = true;
         extensions.fzf-native.enable = true;
-        keymaps = {
-          "<leader>f" = "find_files";
-          "<leader>F" = {
-            action = "find_files";
-            settings = {
-              no_ignore = true;
+        settings = {
+          defaults = {
+            file_ignore_patterns = [ "^%.git/" ];
+          };
+          pickers = {
+            find_files = {
               hidden = true;
             };
           };
+        };
+        keymaps = {
+          "<leader>f" = "find_files";
           "<leader>/" = "live_grep";
           "<leader>b" = "buffers";
           "<leader>r" = "oldfiles";
@@ -120,6 +123,18 @@
     };
 
     keymaps = [
+      {
+        mode = "n";
+        key = "<leader>F";
+        action.__raw = ''
+          function()
+            require("telescope.builtin").find_files({
+              hidden = true,
+              no_ignore = true,
+            })
+          end
+        '';
+      }
       {
         mode = [
           "n"
