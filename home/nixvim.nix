@@ -8,7 +8,14 @@
       ripgrep
       fd
       nixfmt
+      tofu-ls
+      opentofu
     ];
+
+    filetype.extension = {
+      tofu = "opentofu";
+      tfvars = "opentofu-vars";
+    };
 
     defaultEditor = true;
 
@@ -45,6 +52,7 @@
         enable = true;
         servers = {
           nixd.enable = true;
+          tofu_ls.enable = true;
         };
         keymaps = {
           lspBuf = {
@@ -73,12 +81,25 @@
           format_on_save.lsp_fallback = true;
           formatters_by_ft = {
             nix = [ "nixfmt" ];
+            opentofu = [ "tofu_fmt" ];
+            opentofu-vars = [ "tofu_fmt" ];
+          };
+          formatters.tofu_fmt = {
+            command = "tofu";
+            args = [
+              "fmt"
+              "-"
+            ];
           };
         };
       };
 
       treesitter = {
         enable = true;
+        languageRegister = {
+          terraform = [ "opentofu" ];
+          hcl = [ "opentofu-vars" ];
+        };
         settings = {
           highlight.enable = true;
           indent.enable = true;
