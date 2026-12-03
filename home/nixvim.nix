@@ -9,7 +9,6 @@
       fd
       nixfmt
       tofu-ls
-      opentofu
     ];
 
     filetype.extension = {

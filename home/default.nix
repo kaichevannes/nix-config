@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     inputs.nixvim.homeModules.default
@@ -9,6 +9,10 @@
   home.username = "kaichevannes";
   home.homeDirectory = "/Users/kaichevannes";
   home.stateVersion = "26.11";
+
+  home.packages = with pkgs; [
+    opentofu
+  ];
 
   programs.eza = {
     enable = true;
