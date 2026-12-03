@@ -98,6 +98,13 @@
         extensions.fzf-native.enable = true;
         keymaps = {
           "<leader>f" = "find_files";
+          "<leader>F" = {
+            action = "find_files";
+            settings = {
+              no_ignore = true;
+              hidden = true;
+            };
+          };
           "<leader>/" = "live_grep";
           "<leader>b" = "buffers";
           "<leader>r" = "oldfiles";
@@ -110,7 +117,6 @@
       gitsigns.enable = true;
       vim-surround.enable = true;
       repeat.enable = true;
-      which-key.enable = true;
     };
 
     keymaps = [
