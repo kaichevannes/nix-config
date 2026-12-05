@@ -19,8 +19,18 @@
 
   homebrew = {
     enable = true;
+    onActivation = {
+      cleanup = "zap";
+    };
     casks = [
       "ghostty"
+      "ableton-live-suite"
+      "fabfilter-pro-c"
+      "fabfilter-pro-l"
+      "fabfilter-pro-mb"
+      "fabfilter-pro-q"
+      "fabfilter-pro-r"
+      "fabfilter-saturn"
     ];
   };
 
