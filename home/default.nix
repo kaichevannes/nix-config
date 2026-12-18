@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     inputs.nixvim.homeModules.default
@@ -11,8 +16,18 @@
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
-    opentofu
+    clang
+    go
+    kubectl
+    pulumi-bin
+    talosctl
   ];
+
+  home.activation.checkSerum2 = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -d "/Library/Audio/Plug-Ins/VST3/Serum2.vst3" ]; then
+      warnEcho "Serum 2 is not installed. Download it from https://xferrecords.com/product_downloads/serum-2-1-5-for-macos/start"
+    fi
+  '';
 
   programs.eza = {
     enable = true;
@@ -158,6 +173,10 @@
       gaps.size = 8;
       borders.enabled = false;
       workspaceBar.enabled = false;
+      gestures = {
+        mouseMoveModifierKey = "off";
+        mouseResizeModifierKey = "controlOptionCommandShift";
+      };
     };
   };
 }
