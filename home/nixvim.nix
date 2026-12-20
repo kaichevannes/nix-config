@@ -59,7 +59,7 @@
             "gd" = "definition";
             "gr" = "references";
             "K" = "hover";
-            "<leader>ca" = "code_action";
+            "<leader>a" = "code_action";
             "<leader>s" = "rename";
           };
           diagnostic = {
