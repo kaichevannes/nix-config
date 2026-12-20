@@ -19,7 +19,10 @@
     },
     "flake-parts": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib"
+        "nixpkgs-lib": [
+          "nixvim",
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1793576659,
@@ -37,10 +40,7 @@
     },
     "flake-parts_2": {
       "inputs": {
-        "nixpkgs-lib": [
-          "nixvim",
-          "nixpkgs"
-        ]
+        "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
         "lastModified": 1793576659,
@@ -114,27 +114,6 @@
         "type": "github"
       }
     },
-    "nix-secure-enclave-key": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795879589,
-        "narHash": "sha256-MVlcXsMKhuw6Hq4JSH8SmT4tQaSLUH59N2GVrR3Ku0c=",
-        "owner": "kaichevannes",
-        "repo": "nix-secure-enclave-key",
-        "rev": "d843da270d466dc481c27b734b8001ad18d79102",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kaichevannes",
-        "repo": "nix-secure-enclave-key",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795371335,
@@ -168,7 +147,7 @@
     },
     "nixvim": {
       "inputs": {
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -213,10 +192,31 @@
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
-        "nix-secure-enclave-key": "nix-secure-enclave-key",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
-        "omniwm": "omniwm"
+        "omniwm": "omniwm",
+        "secure-enclave-key": "secure-enclave-key"
+      }
+    },
+    "secure-enclave-key": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796475797,
+        "narHash": "sha256-aZFs4r8ngxMBvZZ3vyG6C3n3IT3/cTXcAdUpd8JMAMc=",
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
+        "rev": "701063564a877c0874251b45f6c3ad25264beeaa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
+        "type": "github"
       }
     },
     "systems": {

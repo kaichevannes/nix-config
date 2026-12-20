@@ -49,9 +49,9 @@
   };
 
   imports = [
-    inputs.nix-secure-enclave-key.darwinModules.default
+    inputs.secure-enclave-key.darwinModules.default
   ];
-  programs.nix-secure-enclave-key = {
+  programs.secure-enclave-key = {
     enable = true;
     identities = {
       git-signing = {

@@ -137,6 +137,10 @@
       name = "Kai Chevannes";
       email = "kai@chevannes.me";
     };
+    ignores = [
+      ".DS_Store"
+      ".direnv"
+    ];
   };
   programs.delta = {
     enable = true;

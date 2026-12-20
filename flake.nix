@@ -26,8 +26,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-secure-enclave-key = {
-      url = "github:kaichevannes/nix-secure-enclave-key";
+    secure-enclave-key = {
+      url = "github:x-ryoppippi/secure-enclave-key";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
