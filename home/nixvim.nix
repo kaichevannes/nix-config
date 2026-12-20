@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.nixvim = {
     enable = true;
@@ -7,8 +12,6 @@
     extraPackages = with pkgs; [
       ripgrep
       fd
-      nixfmt
-      gotools
     ];
 
     defaultEditor = true;
@@ -46,7 +49,10 @@
         enable = true;
         servers = {
           nixd.enable = true;
-          gopls.enable = true;
+          gopls = {
+            enable = true;
+            settings.gofumpt = true;
+          };
         };
         keymaps = {
           lspBuf = {
@@ -72,10 +78,12 @@
       conform-nvim = {
         enable = true;
         settings = {
-          format_on_save.lsp_fallback = true;
+          format_on_save.lsp_format = "fallback";
           formatters_by_ft = {
             nix = [ "nixfmt" ];
-            go = [ "goimports" ];
+          };
+          formatters = {
+            nixfmt.command = lib.getExe pkgs.nixfmt;
           };
         };
       };

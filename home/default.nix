@@ -16,10 +16,7 @@
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
-    clang
-    go
     kubectl
-    pulumi-bin
     talosctl
   ];
 
@@ -90,6 +87,11 @@
         return $(( 128 + $1 ))
       }
     '';
+  };
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    config.global.hide_env_diff = true;
   };
   programs.zoxide = {
     enable = true;
